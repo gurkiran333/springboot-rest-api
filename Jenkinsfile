@@ -1,9 +1,20 @@
 pipeline {
+
     agent any
 
     environment {
-        IMAGE_NAME = "springboot-app"
-        CONTAINER_NAME = "springboot-container"
+
+        APP_IMAGE = "springboot-app"
+        APP_CONTAINER = "springboot-container"
+
+        DB_IMAGE = "postgres:15"
+        DB_CONTAINER = "postgres-container"
+
+        DB_NAME = "common_app"
+        DB_USER = "postgres"
+        DB_PASSWORD = "postgres"
+
+        DOCKER_NETWORK = "springboot-network"
     }
 
     stages {
@@ -23,18 +34,75 @@ pipeline {
 
         stage('Build Docker Image') {
             steps {
-                sh 'docker build -t $IMAGE_NAME .'
+                sh '''
+                docker build -t $APP_IMAGE .
+                '''
             }
         }
 
-        stage('Run Docker Container') {
+        stage('Create Docker Network') {
             steps {
                 sh '''
-                docker rm -f $CONTAINER_NAME || true
+                docker network create $DOCKER_NETWORK || true
+                '''
+            }
+        }
+
+        stage('Remove Old Containers') {
+            steps {
+                sh '''
+                docker rm -f $APP_CONTAINER || true
+                docker rm -f $DB_CONTAINER || true
+                '''
+            }
+        }
+
+        stage('Run PostgreSQL Container') {
+            steps {
+                sh '''
                 docker run -d \
-                  --name $CONTAINER_NAME \
-                  -p 8082:8080 \
-                  $IMAGE_NAME
+                  --name $DB_CONTAINER \
+                  --network $DOCKER_NETWORK \
+                  -e POSTGRES_DB=$DB_NAME \
+                  -e POSTGRES_USER=$DB_USER \
+                  -e POSTGRES_PASSWORD=$DB_PASSWORD \
+                  -p 5432:5432 \
+                  --restart always \
+                  $DB_IMAGE
+                '''
+            }
+        }
+
+        stage('Wait For PostgreSQL') {
+             steps {
+                sh '''
+                echo "Waiting for PostgreSQL to start..."
+                sleep 30
+                '''
+            }
+        }
+
+        stage('Run Spring Boot Container') {
+             steps {
+                sh '''
+                docker run -d \
+                  --name $APP_CONTAINER \
+                  --network $DOCKER_NETWORK \
+                  -e SERVER_PORT=8082 \
+                  -e DB_URL=postgres-container:5432/common_app \
+                  -e DB_USERNAME=postgres \
+                  -e DB_PASSWORD=postgres \
+                  -p 8082:8082 \
+                  --restart always \
+                  $APP_IMAGE
+                '''
+            }
+        }
+
+        stage('Verify Deployment') {
+               steps {
+                sh '''
+                docker ps
                 '''
             }
         }

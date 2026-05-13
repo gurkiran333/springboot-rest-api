@@ -1,32 +1,66 @@
 <?xml version="1.0" encoding="UTF-8"?>
+
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+         https://maven.apache.org/xsd/maven-4.0.0.xsd">
 
     <modelVersion>4.0.0</modelVersion>
+
+    <!-- ============================= -->
+    <!-- PARENT -->
+    <!-- ============================= -->
 
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>2.7.0</version>
+        <version>2.7.18</version>
         <relativePath/>
     </parent>
+
+    <!-- ============================= -->
+    <!-- PROJECT INFO -->
+    <!-- ============================= -->
 
     <groupId>com.github.throyer.common.spring-boot</groupId>
     <artifactId>api</artifactId>
     <version>4.1.2</version>
 
-    <name>CRUD API</name>
-    <description>Spring Boot CRUD API</description>
+    <name>springboot-rest-api</name>
+
+    <description>
+        Production Ready Spring Boot REST API
+        with PostgreSQL, Docker, Jenkins CI/CD,
+        Flyway, Swagger, Security and Rate Limiting
+    </description>
+
+    <!-- ============================= -->
+    <!-- PROPERTIES -->
+    <!-- ============================= -->
 
     <properties>
+
         <java.version>17</java.version>
-        <springdoc.version>1.6.9</springdoc.version>
+
+        <springdoc.version>1.7.0</springdoc.version>
+
+        <maven.compiler.source>17</maven.compiler.source>
+        <maven.compiler.target>17</maven.compiler.target>
+
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+
     </properties>
+
+    <!-- ============================= -->
+    <!-- DEPENDENCIES -->
+    <!-- ============================= -->
 
     <dependencies>
 
-        <!-- CORE SPRING -->
+        <!-- ========================= -->
+        <!-- SPRING BOOT -->
+        <!-- ========================= -->
+
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
@@ -62,12 +96,9 @@
             <artifactId>spring-boot-starter-cache</artifactId>
         </dependency>
 
+        <!-- ========================= -->
         <!-- DATABASE -->
-        <dependency>
-            <groupId>com.h2database</groupId>
-            <artifactId>h2</artifactId>
-            <scope>runtime</scope>
-        </dependency>
+        <!-- ========================= -->
 
         <dependency>
             <groupId>org.postgresql</groupId>
@@ -75,34 +106,56 @@
             <scope>runtime</scope>
         </dependency>
 
+        <!-- Optional H2 -->
+        <dependency>
+            <groupId>com.h2database</groupId>
+            <artifactId>h2</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+
+        <!-- ========================= -->
         <!-- LOMBOK -->
+        <!-- ========================= -->
+
         <dependency>
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>
             <optional>true</optional>
         </dependency>
 
-        <!-- SWAGGER -->
+        <!-- ========================= -->
+        <!-- SWAGGER / OPENAPI -->
+        <!-- ========================= -->
+
         <dependency>
             <groupId>org.springdoc</groupId>
             <artifactId>springdoc-openapi-ui</artifactId>
             <version>${springdoc.version}</version>
         </dependency>
 
+        <!-- ========================= -->
         <!-- JWT -->
+        <!-- ========================= -->
+
         <dependency>
             <groupId>io.jsonwebtoken</groupId>
             <artifactId>jjwt</artifactId>
             <version>0.9.1</version>
         </dependency>
 
+        <!-- ========================= -->
         <!-- EHCACHE -->
+        <!-- ========================= -->
+
         <dependency>
             <groupId>org.ehcache</groupId>
             <artifactId>ehcache</artifactId>
         </dependency>
 
-        <!-- FIXED JAXB (IMPORTANT - Java 17 compatible with Ehcache) -->
+        <!-- ========================= -->
+        <!-- JAXB FIX FOR JAVA 17 -->
+        <!-- ========================= -->
+
         <dependency>
             <groupId>javax.xml.bind</groupId>
             <artifactId>jaxb-api</artifactId>
@@ -115,39 +168,57 @@
             <version>2.3.8</version>
         </dependency>
 
+        <!-- ========================= -->
         <!-- FLYWAY -->
+        <!-- ========================= -->
+
         <dependency>
             <groupId>org.flywaydb</groupId>
             <artifactId>flyway-core</artifactId>
         </dependency>
 
-        <!-- jOOQ -->
+        <!-- ========================= -->
+        <!-- JOOQ -->
+        <!-- ========================= -->
+
         <dependency>
             <groupId>org.jooq</groupId>
             <artifactId>jooq</artifactId>
         </dependency>
 
+        <!-- ========================= -->
         <!-- JAVA FAKER -->
+        <!-- ========================= -->
+
         <dependency>
             <groupId>com.github.javafaker</groupId>
             <artifactId>javafaker</artifactId>
             <version>1.0.2</version>
         </dependency>
 
+        <!-- ========================= -->
         <!-- SPRING SECURITY DATA -->
+        <!-- ========================= -->
+
         <dependency>
             <groupId>org.springframework.security</groupId>
             <artifactId>spring-security-data</artifactId>
         </dependency>
 
+        <!-- ========================= -->
         <!-- RATE LIMIT -->
+        <!-- ========================= -->
+
         <dependency>
             <groupId>com.giffing.bucket4j.spring.boot.starter</groupId>
             <artifactId>bucket4j-spring-boot-starter</artifactId>
             <version>0.5.0</version>
         </dependency>
 
+        <!-- ========================= -->
         <!-- TEST -->
+        <!-- ========================= -->
+
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-test</artifactId>
@@ -156,46 +227,110 @@
 
     </dependencies>
 
+    <!-- ============================= -->
+    <!-- BUILD -->
+    <!-- ============================= -->
+
     <build>
+
         <plugins>
+
+            <!-- ===================== -->
+            <!-- SPRING BOOT -->
+            <!-- ===================== -->
 
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
+
+                <configuration>
+                    <excludes>
+                        <exclude>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                        </exclude>
+                    </excludes>
+                </configuration>
             </plugin>
+
+            <!-- ===================== -->
+            <!-- SONARQUBE -->
+            <!-- ===================== -->
 
             <plugin>
                 <groupId>org.sonarsource.scanner.maven</groupId>
                 <artifactId>sonar-maven-plugin</artifactId>
-                <version>3.9.0.2155</version>
+                <version>3.10.0.2594</version>
             </plugin>
+
+            <!-- ===================== -->
+            <!-- JACOCO -->
+            <!-- ===================== -->
 
             <plugin>
                 <groupId>org.jacoco</groupId>
                 <artifactId>jacoco-maven-plugin</artifactId>
-                <version>0.8.7</version>
+                <version>0.8.11</version>
+
+                <executions>
+
+                    <execution>
+                        <goals>
+                            <goal>prepare-agent</goal>
+                        </goals>
+                    </execution>
+
+                    <execution>
+                        <id>report</id>
+
+                        <phase>test</phase>
+
+                        <goals>
+                            <goal>report</goal>
+                        </goals>
+                    </execution>
+
+                </executions>
+
             </plugin>
 
+            <!-- ===================== -->
+            <!-- JIB -->
+            <!-- ===================== -->
+
             <plugin>
+
                 <groupId>com.google.cloud.tools</groupId>
                 <artifactId>jib-maven-plugin</artifactId>
-                <version>3.1.4</version>
+
+                <version>3.4.1</version>
+
                 <configuration>
+
                     <from>
-                        <image>eclipse-temurin:17-jre</image>
+                        <image>eclipse-temurin:17-jre-alpine</image>
                     </from>
+
                     <to>
-                        <image>api:${project.version}</image>
+                        <image>springboot-rest-api:${project.version}</image>
                     </to>
+
                     <container>
+
                         <ports>
                             <port>8082</port>
                         </ports>
+
+                        <creationTime>USE_CURRENT_TIMESTAMP</creationTime>
+
                     </container>
+
                 </configuration>
+
             </plugin>
 
         </plugins>
+
     </build>
 
 </project>
