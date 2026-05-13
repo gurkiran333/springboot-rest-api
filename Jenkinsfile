@@ -11,7 +11,7 @@ pipeline {
         stage('Checkout Code') {
             steps {
                 git branch: 'main',
-                url: 'YOUR_GIT_REPO_URL'
+                url: 'git@github.com:gurkiran333/springboot-rest-api.git'
             }
         }
 
@@ -33,7 +33,7 @@ pipeline {
                 docker rm -f $CONTAINER_NAME || true
                 docker run -d \
                   --name $CONTAINER_NAME \
-                  -p 8082:8080 \
+                  -p 8082:8082 \
                   $IMAGE_NAME
                 '''
             }
