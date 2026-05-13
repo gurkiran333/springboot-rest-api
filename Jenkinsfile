@@ -33,7 +33,7 @@ pipeline {
                 docker rm -f $CONTAINER_NAME || true
                 docker run -d \
                   --name $CONTAINER_NAME \
-                  -p 8082:8082 \
+                  -p 8082:8080 \
                   $IMAGE_NAME
                 '''
             }
